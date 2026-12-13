@@ -1,7 +1,7 @@
 # This file stores configurations for your Shopify app.
 
-# NOTE: no client_id yet — the Partner app is created separately; link it
-# here once it exists (see README.md).
+# client_id linked 2026-12-13: Partner app "Free Reorder" (app ID 459551408129) in org Digitrix.
+client_id = "463d3620ab89ac3107ce5a37f627cc9f"
 name = "Free Reorder"
 embedded = true
 
