@@ -1,0 +1,87 @@
+{% comment %}
+  Free Reorder — app block for the customer account template.
+  Shows the logged-in customer's recent orders with a Reorder button per
+  order. Reordering is honest: quantities are editable first, and items
+  that are out of stock are skipped with a clear notice (see
+  assets/free-reorder.js) instead of failing the whole order.
+  The customer's orders come from Shopify itself (customer.orders) — the
+  app stores nothing. Settings live in the theme editor.
+{% endcomment %}
+
+{% if customer %}
+  {% assign max_orders = block.settings.max_orders | default: 3 %}
+  <div
+    class="fr"
+    data-free-reorder
+    data-button-label="{{ block.settings.button_label | default: 'Reorder this order' | escape }}"
+    style="--fr-accent: {{ block.settings.accent_color | default: '#008060' }};"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="fr__heading">{{ block.settings.heading | default: 'Reorder your recent purchases' | escape }}</h2>
+    {% assign reminder_days = block.settings.reminder_days | default: 30 %}
+    {% if reminder_days > 0 and customer.orders.size > 0 %}
+      {% assign last_order = customer.orders.first %}
+      {% assign last_epoch = last_order.created_at | date: '%s' | plus: 0 %}
+      {% assign days_since = 'now' | date: '%s' | plus: 0 | minus: last_epoch | divided_by: 86400 %}
+      {% if days_since >= reminder_days %}
+        <p class="fr__reminder">{{ block.settings.reminder_text | default: 'Time to reorder?' | escape }} <span class="fr__reminder-meta">Your last order was {{ days_since }} days ago.</span></p>
+      {% endif %}
+    {% endif %}
+    {% if customer.orders.size == 0 %}
+      <p class="fr__empty">You have no orders yet — your recent orders will appear here with a one-click Reorder button.</p>
+    {% else %}
+      {% for order in customer.orders limit: max_orders %}
+        <div class="fr__order" data-order>
+          <div class="fr__order-head">
+            <strong>{{ order.name }}</strong>
+            <span class="fr__order-meta">{{ order.created_at | date: "%d %b %Y" }} · {{ order.total_price | money }}</span>
+          </div>
+          <ul class="fr__items">
+            {% for line in order.line_items %}
+              <li
+                class="fr__item"
+                data-variant-id="{{ line.variant.id }}"
+                data-handle="{{ line.product.handle | escape }}"
+                data-title="{{ line.title | escape }}"
+              >
+                <span class="fr__item-title">{{ line.title }}{% if line.variant.title != 'Default Title' %} — {{ line.variant.title }}{% endif %}</span>
+                <span class="fr__item-price">{{ line.price | money }}</span>
+                {% if block.settings.show_quantities %}
+                  <label class="fr__qty-label">
+                    Qty
+                    <input type="number" class="fr__qty" data-qty min="1" max="99" value="{{ line.quantity }}" aria-label="Quantity for {{ line.title | escape }}">
+                  </label>
+                {% else %}
+                  <span class="fr__qty-fixed" data-qty-value="{{ line.quantity }}">× {{ line.quantity }}</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+          <button type="button" class="fr__button" data-reorder>{{ block.settings.button_label | default: 'Reorder this order' | escape }}</button>
+          <p class="fr__notice" data-notice hidden></p>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+{% elsif request.design_mode %}
+  <p class="fr__hint">Free Reorder: on the live store this shows the logged-in customer&rsquo;s recent orders with a Reorder button. Log in as a customer with past orders to preview it.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Free Reorder",
+  "target": "section",
+  "stylesheet": "free-reorder.css",
+  "javascript": "free-reorder.js",
+  "settings": [
+    { "type": "range", "id": "max_orders", "label": "Recent orders to show", "min": 1, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Reorder your recent purchases" },
+    { "type": "text", "id": "button_label", "label": "Reorder button text", "default": "Reorder this order" },
+    { "type": "checkbox", "id": "show_quantities", "label": "Let customers edit quantities before reordering", "default": true },
+    { "type": "range", "id": "reminder_days", "label": "\"Time to reorder\" reminder after (days since last order, 0 = off)", "min": 0, "max": 90, "step": 1, "default": 30 },
+    { "type": "text", "id": "reminder_text", "label": "Reminder text", "default": "Time to reorder?" },
+    { "type": "color", "id": "accent_color", "label": "Accent color (button)", "default": "#008060" }
+  ],
+  "presets": [{ "name": "Free Reorder" }]
+}
+{% endschema %}

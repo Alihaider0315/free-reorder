@@ -1,0 +1,104 @@
+/* Free Reorder — account-page block. Keeps the store's own typography;
+   only layout, spacing and the accent color come from here. */
+.fr {
+  --fr-accent: #008060;
+  margin: 2rem 0;
+}
+.fr__heading {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+.fr__empty,
+.fr__hint {
+  color: #5c5f62;
+}
+.fr__reminder {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  background: #f1f8f5;
+  border: 1px solid var(--fr-accent);
+  font-weight: 600;
+}
+.fr__reminder-meta {
+  color: #5c5f62;
+  font-weight: 400;
+}
+.fr__order {
+  border: 1px solid #d2d5d9;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.fr__order-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.fr__order-meta {
+  color: #5c5f62;
+}
+.fr__items {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+.fr__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #ebebeb;
+}
+.fr__item-title {
+  flex: 1 1 12rem;
+}
+.fr__item-price {
+  color: #5c5f62;
+}
+.fr__qty-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #5c5f62;
+}
+.fr__qty {
+  width: 4rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #8a8f98;
+  border-radius: 4px;
+}
+.fr__qty-fixed {
+  color: #5c5f62;
+}
+.fr__button {
+  background: var(--fr-accent);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  font: inherit;
+}
+.fr__button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.fr__notice {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  background: #f1f8f5;
+  border: 1px solid #b5d9c8;
+}
+.fr__notice[data-tone="warn"] {
+  background: #fff8e6;
+  border-color: #e5c169;
+}
+.fr__notice[data-tone="error"] {
+  background: #fdecea;
+  border-color: #e0a3a3;
+}

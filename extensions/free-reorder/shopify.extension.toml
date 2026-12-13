@@ -1,0 +1,14 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Free Reorder"
+handle = "free-reorder"
+type = "theme"
+uid = "free-reorder-00000000-0000-4000-8000-000000000001"
+description = "One-click repeat orders on the customer account page — recent orders with a Reorder button, quantities editable, out-of-stock items skipped honestly. Free, unlimited orders."
+
+  [[extensions.targeting]]
+  target = "section"
+
+  [extensions.capabilities]
+  block_templates = ["customers/account"]
